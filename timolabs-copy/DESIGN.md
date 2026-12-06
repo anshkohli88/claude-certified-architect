@@ -190,3 +190,79 @@ The colour scheme is close to Anthropic's own.
   calls `/api/...` (those requests just fail locally). Payment links
   (`/consultant-payment`, `/passes/buy`) and the YouTube embeds still point at
   the live sites.
+
+---
+
+# TimoScout (timoscout.com): the sister product
+
+Studied 6 December 2026. TimoScout is an AI-jobs board run by Amotion AI,
+the same company behind Timo Labs. Its main idea is an **MCP connector**: you
+add `https://mcp.timoscout.com/mcp` to Claude or ChatGPT, then search jobs,
+tailor a resume and apply from inside the chat. Employers can post roles and
+search candidate profiles the same way.
+
+## 9. Product and funnel
+
+| Piece | What it does |
+|---|---|
+| Job catalogue | Each day it checks 9,000+ employer career sites. A model keeps only roles involving real AI work at 2+ years' experience, posted in the last 30 days, and re-checks daily that they're still open (about 4.8k jobs from 1.6k employers) |
+| Enrichment | Keeps the employer's own wording, then adds pay compared with similar roles, how common each skill is, and the employer's other AI openings |
+| MCP server | Searching works without an account. OAuth sign-in lets candidates apply (the assistant drafts a resume and application, the user confirms, then it's sent) and lets approved employers post jobs and search shared profiles |
+| SEO pages | Generated browse pages by role, skill, location and company ("Claude jobs", "MCP jobs", "AI jobs in London"), plus a jobs report and a blog |
+| Cross-sell | "Build the skills for your next role" links to Timo certification prep |
+
+How it ties into Timo Labs: Timo Labs (paid certification prep and the
+consultant programme) leads to a Timo expert profile. TimoScout (a free job
+board, plus discovery inside Claude and ChatGPT) makes that profile visible
+to employers, who can hire through Timo Labs.
+
+## 10. Visual design
+
+It uses the same family as timolabs.dev, but cleaner and more like a product page.
+
+| Token | Light | Dark |
+|---|---|---|
+| `--bg` | `#fbf8f3` | `#141210` |
+| `--paper` | `#fff` | `#1c1a17` |
+| `--ink` / `--ink-2` / `--ink-3` | `#1c1a17` / `#55504a` / `#7a736b` | `#f3eee7` / `#c9c1b6` / `#9a9187` |
+| `--line` / `--line-2` | `#e7e1d8` / `#d9d1c5` | `#2e2a25` / `#3b362f` |
+| `--accent` | `#e2582b` | `#f06a3b` |
+| `--accent-ink` (text on light) | `#b8411a` | `#ff8a5e` |
+| `--accent-soft` | `#fdeee6` | `#2b1c15` |
+| `--band` | `#f4ede3` | `#1f1b17` |
+| `--r` (radius) | 12px | |
+
+Unlike Timo Labs, dark mode is complete: it follows `prefers-color-scheme`
+and changes the whole token set.
+
+- **Type:** Inter 400–800 (from Google Fonts), with a heavier 800-weight hero
+  than Timo Labs.
+- **Header:** the orange "TIMO" logo, a divider, then "TimoScout". Nav: Job
+  Board, TimoScout MCP and a Resources dropdown. On the right: Sign in, a
+  filled "Employee sign up" button and an outlined "Employer section" button.
+- **Hero:** centred, with an orange eyebrow ("For people building a career in
+  AI") and a two-line h1 whose last phrase, "Claude and ChatGPT", is in the
+  accent colour. Live counts sit in the copy ("Find 4,808 AI jobs"). Then
+  a primary button (Connect MCP ↗), an outline button (Browse jobs ↗) and a
+  small employer link, over a faint peach radial glow.
+- **Signature component: mock chat panels.** Three phone-width cards drawn to
+  look like the Claude app (serif "Claude" title, user message bubble, an
+  orange starburst next to "Connecting to TimoScout ✓" tool steps, a result
+  card, a reply box with an orange send button). Each one shows a feature:
+  finding jobs, tailoring a resume, and an employer finding candidates.
+  This explains MCP by showing it rather than describing it.
+- **Employer block:** the same structure with "01 / Publish a role" and
+  "02 / Find people" chat demos.
+- **MCP explainer:** a diagram (Claude / ChatGPT, MCP connection, TimoScout)
+  with example prompts in quote marks.
+- **Job list:**
+  - Search bar (keyword plus a location select with about 70 countries).
+  - Quick-start chips (Claude Code, AI engineering, Remote).
+  - A "Catalogue updated <date>" freshness line.
+  - Job rows: title, company, location and age, salary range, skill tags.
+- **Browse grids:** by role (job count and typical pay), by location and by
+  skill (counts).
+- **Copy style:** concrete numbers everywhere (job counts, employer counts,
+  pay ranges, update dates) for credibility. Honest disclaimers ("Timo is not
+  affiliated with Anthropic or OpenAI").
+- **Responsive:** breakpoints are around 900, 850, 780, 640 and 600px.
